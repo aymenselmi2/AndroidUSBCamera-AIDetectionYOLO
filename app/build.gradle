@@ -1,0 +1,103 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+}
+
+android {
+    namespace "com.aymen.demo"
+    compileSdkVersion rootProject.ext.versionCompiler
+    defaultConfig {
+        applicationId "com.aymen.ausbc"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.versionTarget
+        versionCode rootProject.ext.versionCode
+        versionName rootProject.ext.versionNameString
+
+        multiDexEnabled true
+
+        ndk{
+            abiFilters 'armeabi-v7a','arm64-v8a'
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments "-DANDROID_SUPPORT_16K_PAGES=ON",
+                        "-DCMAKE_SHARED_LINKER_FLAGS=-Wl,-z,max-page-size=16384"
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility rootProject.ext.javaSourceCompatibility
+        targetCompatibility rootProject.ext.javaTargetCompatibility
+    }
+
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        pickFirst 'lib/arm64-v8a/libc++_shared.so'
+        pickFirst 'lib/armeabi-v7a/libc++_shared.so'
+        pickFirst 'lib/x86/libc++_shared.so'
+        pickFirst 'lib/x86_64/libc++_shared.so'
+    }
+
+    ndkVersion rootProject.ext.ndkVersion
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:${androidXVersion}"
+    implementation "androidx.core:core-ktx:${kotlinCoreVersion}"
+    implementation "com.google.android.material:material:${materialVersion}"
+    implementation "androidx.constraintlayout:constraintlayout:${constraintlayoutVersion}"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:${kotlinCoroutines}"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version"
+    // implementation "com.github.CymChad:BaseRecyclerViewAdapterHelper:$quick_version"
+    // implementation "com.afollestad.material-dialogs:core:$dialog_version"
+
+    // implementation "com.tencent.bugly:crashreport:$bugly_version"
+    // implementation "com.tencent.bugly:nativecrashreport:$bugly_native_version"
+
+    implementation 'com.geyifeng.immersionbar:immersionbar:3.2.2'
+    implementation "com.github.bumptech.glide:glide:4.11.0"
+    implementation "com.github.bumptech.glide:okhttp3-integration:4.11.0"
+    implementation "com.github.zjupure:webpdecoder:2.0.4.12.0"
+    implementation 'com.tencent:mmkv:1.2.12'
+
+    // TFLite
+    implementation "org.tensorflow:tensorflow-lite:2.14.0"
+    implementation "org.tensorflow:tensorflow-lite-gpu:2.14.0"
+    implementation "org.tensorflow:tensorflow-lite-gpu-api:2.14.0"
+    implementation "org.tensorflow:tensorflow-lite-support:0.4.4"
+
+    // ExecuTorch
+    implementation "org.pytorch:executorch-android:1.2.0"
+    // implementation "org.pytorch:executorch-android-vulkan:1.2.0"
+    // implementation "org.pytorch:executorch-android-qnn:1.2.0"
+
+    // Local OpenCV module
+    implementation project(':opencv')
+
+    // For debug online
+    implementation project(':libausbc')
+
+    // demo
+//    implementation 'com.github.jiangdongguo.AndroidUSBCamera:libausbc:3.3.3'
+}

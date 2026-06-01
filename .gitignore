@@ -1,0 +1,28 @@
+# Android/IntelliJ
+*.iml
+.gradle
+/local.properties
+/.idea/workspace.xml
+/.idea/libraries
+.idea
+.DS_Store
+/captures
+.externalNativeBuild
+.tags*
+.cxx/
+
+# Build artifacts (ignore all build folders in any module)
+build/
+*/build/
+
+# Kotlin
+.kotlin/
+
+# OS/IDE
+*.swp
+*~
+.DS_Store
+
+# User-specific
+/captures/
+/google-services.json
